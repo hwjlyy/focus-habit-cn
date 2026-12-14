@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>专注习惯打卡｜番茄钟计时·习惯追踪</title>
+<meta name="description" content="专注习惯打卡：番茄钟计时与习惯追踪打卡工具，数据只存本地浏览器，无需登录，打开即用。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%23ea580c'/%3E%3Ctext x='50' y='68' font-size='52' text-anchor='middle' fill='white' font-family='sans-serif'%3E%E4%B8%93%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <h1>专注习惯打卡</h1>
+  <p class="subtitle">番茄钟计时 · 习惯追踪 · 数据只存本地</p>
+</header>
+
+<main class="layout">
+  <section class="card timer-card" aria-label="番茄钟">
+    <div class="phase-row">
+      <span id="phaseLabel" class="phase-label">专注中</span>
+      <span id="roundLabel" class="round-label">已完成 0 轮</span>
+    </div>
+    <div id="clock" class="clock">25:00</div>
+    <div class="progress-track"><div id="progressBar" class="progress-bar"></div></div>
+    <div class="timer-actions">
+      <button id="toggleBtn" class="btn btn-primary" type="button">开始</button>
+      <button id="resetBtn" class="btn" type="button">重置</button>
+    </div>
+    <div class="settings">
+      <label>专注时长（分钟）
+        <input id="focusMinutes" type="number" min="1" max="180" step="1" value="25">
+      </label>
+      <label>休息时长（分钟）
+        <input id="breakMinutes" type="number" min="1" max="180" step="1" value="5">
+      </label>
+    </div>
+    <p class="hint">阶段结束会响提示音，页面标题也会显示剩余时间，切到别的标签页也能瞄一眼。</p>
+  </section>
+
+  <section class="card habits-card" aria-label="习惯打卡">
+    <div class="habits-head">
+      <h2>今日习惯</h2>
+      <span id="todayLabel" class="today-label"></span>
+    </div>
+    <form id="addForm" class="add-form">
+      <input id="habitName" type="text" maxlength="20" placeholder="新习惯名称，如：背单词" autocomplete="off">
+      <button class="btn btn-primary" type="submit">添加</button>
+    </form>
+    <ul id="habitList" class="habit-list"></ul>
+    <p id="emptyHint" class="hint" hidden>还没有习惯，在上方输入名称添加第一个吧。</p>
+  </section>
+</main>
+
+<footer class="footer">
+  <p>所有数据只保存在本机浏览器（localStorage），不上传、不登录、刷新不丢。</p>
+</footer>
+
+<script src="core.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
